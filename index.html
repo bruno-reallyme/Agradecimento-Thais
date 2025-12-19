@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Thais, minha Pessoa Anjo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --natal-vermelho: #c62828;
+            --natal-verde: #1b5e20;
+            --natal-dourado: #fbc02d;
+            --natal-neve: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0a2e12, #1b5e20);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Neve caindo */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 50px 0;
+            border-radius: 20px;
+            border: 2px solid var(--natal-dourado);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--natal-dourado);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            cursor: pointer;
+            border-bottom: 5px solid var(--natal-vermelho);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        #btn-gift {
+            background-color: var(--natal-vermelho);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 50px;
+            box-shadow: 0 0 15px var(--natal-vermelho);
+            animation: blinking 1.5s infinite;
+            transition: all 0.5s;
+        }
+
+        @keyframes blinking {
+            0% { background-color: #c62828; transform: scale(1); }
+            50% { background-color: #1b5e20; transform: scale(1.05); box-shadow: 0 0 25px var(--natal-dourado); }
+            100% { background-color: #c62828; transform: scale(1); }
+        }
+
+        .gift-revealed {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px dashed var(--natal-dourado);
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-bottom: 50px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--natal-dourado);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <button class="audio-control" onclick="toggleMusic()" title="Música Natalina">🎵</button>
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>Obrigado, Thais!</h1>
+        <p class="intro-text">Minha Pessoa Anjo desde 2015...</p>
+
+        <p>Thais, este período ao seu lado tem sido como um Natal permanente. Quero agradecer por cada detalhe do seu carinho, que se manifesta em formas tão doces:</p>
+
+        <div class="memory-grid">
+            <div class="card">
+                <span>⛄</span>
+                <h3>Meu Olav</h3>
+                <p>O boneco de neve que trouxe o espírito natalino que eu tanto amo para perto de mim.</p>
+            </div>
+
+            <div class="card">
+                <span>🍪</span>
+                <h3>Sabor de Itália</h3>
+                <p>O biscoito que me lembrou da culinária italiana pela qual sou apaixonado. Um pedaço de afeto.</p>
+            </div>
+
+            <div class="card">
+                <span>🌿</span>
+                <h3>Os Temperos</h3>
+                <p>Eles deram vida ao meu final de semana e vão temperar meu Natal com o seu toque de cuidado.</p>
+            </div>
+
+            <div class="card">
+                <span>✨</span>
+                <h3>Suspiros</h3>
+                <p>Literalmente me fizeram suspirar de entusiasmo pelo novo ano que se aproxima!</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; line-height: 1.8;">
+            <p>Desde 2015, quando você me recebeu com todo aquele afeto no Senac, até os abraços e sorrisos de hoje, você tem sido luz. Cada mensagem sua carrega um cuidado que só uma verdadeira "pessoa anjo" possui.</p>
+        </div>
+
+        <button id="btn-gift" onclick="revealGift()">ABRIR SEU PRESENTE DE NATAL 🎁</button>
+
+        <div id="gift-area" class="gift-revealed">
+            <h2>Vale-Presente Literário</h2>
+            <p>Como sei que compartilhamos o amor pelos livros, quero lhe presentear com minha nova obra:</p>
+            <h3 style="color: var(--natal-vermelho);">"Cotidiano Desenfreado"</h3>
+            <p>Um mergulho em reflexões, teorias e crônicas sobre o nosso tempo contemporâneo, sob a minha visão de uma pessoa cega. Espero que estas páginas falem ao seu coração tanto quanto você fala ao meu.</p>
+            <p><strong>Com todo carinho, do seu eterno grato.</strong></p>
+        </div>
+    </div>
+
+    <footer>Feito com carinho & gratidão • Natal 2025</footer>
+
+    <script>
+        // Sistema de Neve
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, flakes = [];
+
+        function initSnow() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            for (let i = 0; i < 150; i++) {
+                flakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 4 + 1,
+                    d: Math.random() * 1
+                });
+            }
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            moveSnow();
+        }
+
+        function moveSnow() {
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                f.y += Math.pow(f.d, 2) + 1;
+                f.x += Math.sin(f.y / 50);
+                if (f.y > height) {
+                    flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d };
+                }
+            }
+        }
+
+        setInterval(drawSnow, 30);
+        window.addEventListener('resize', initSnow);
+        initSnow();
+
+        // Música
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        // Revelar Presente
+        function revealGift() {
+            const btn = document.getElementById('btn-gift');
+            const giftArea = document.getElementById('gift-area');
+            
+            // Para a animação do botão
+            btn.style.animation = 'none';
+            btn.style.backgroundColor = '#fbc02d';
+            btn.innerText = "PRESENTE LIBERADO!";
+
+            // Lança confetes
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Mostra o texto do presente
+            giftArea.style.display = 'block';
+            giftArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
